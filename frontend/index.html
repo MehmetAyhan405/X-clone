@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>X. Bugün neler oluyor / X</title>
+  <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body class="dark-mode">
+
+<!-- ... the rest of the file ... -->
+  
+  <!-- LANDING PAGE -->
+  <div id="landingPage" class="landing-page">
+    <div class="landing-left">
+      <svg viewBox="0 0 24 24" class="landing-logo" fill="white"><g><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.008 3.974H5.078z"></path></g></svg>
+    </div>
+    <div class="landing-right">
+      <h1 class="landing-title">Şu anda olup<br>bitenler</h1>
+      <h2 class="landing-subtitle">Hemen katıl.</h2>
+      
+      <div class="auth-buttons-container">
+        <button class="btn-social">
+           <svg viewBox="0 0 48 48" class="social-icon" width="20"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"></path><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"></path><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"></path><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"></path></svg>
+           Google ile kaydolun
+        </button>
+        <button class="btn-social" style="font-weight:700;">
+           <svg viewBox="0 0 384 512" class="social-icon" width="18" fill="black"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.3 47.1-.8 81.2-86.3 95.1-125.2-34.5-17.1-54-52.9-54.2-85.4zM245.5 110.1c16.3-19.7 27.2-47.4 24.3-75.1-23.7 1-52.8 15.9-69.5 35.8-14.8 17.5-27.1 46.1-23.4 73.2 26.2 2 52.3-14.2 68.6-33.9z"></path></svg>
+           Apple ile kaydol
+        </button>
+
+        <div class="or-divider"><span>VEYA</span></div>
+        <button class="btn-primary" onclick="openModal('registerModal')">Hesap oluştur</button>
+        <p class="terms-text">Bu işlemi yaparak şunları kabul etmiş olursunuz: <a href="#">Terms of Service</a> ve <a href="#">Privacy Policy</a>, including <a href="#">Cookie Use</a>.</p>
+        
+        <h3 style="margin-top:40px; margin-bottom:16px; font-size:17px;">Zaten bir hesabın var mı?</h3>
+        <button class="btn-secondary" style="color:#1d9bf0;" onclick="openModal('loginModal')">Giriş yap</button>
+      </div>
+    </div>
+    <footer class="landing-footer" style="padding:16px; display:flex; flex-wrap:wrap; gap:12px; font-size:13px; color:#71767b; width:100%; justify-content:center;">
+       <span>Hakkında</span><span>Yardım Merkezi</span><span>Hizmet Koşulları</span><span>Gizlilik Politikası</span><span>Çerez Politikası</span><span>Baskı</span><span>Erişilebilirlik</span><span>Reklam bilgileri</span><span>Blog</span><span>Durum</span><span>Kariyer</span><span>Marka Kaynakları</span><span>Reklamcılık</span><span>Pazarlama</span><span>İşletmeler için X</span><span>Geliştiriciler</span><span>Dizin</span><span>Ayarlar</span><span>© 2026 X Corp.</span>
+    </footer>
+  </div>
+
+  <!-- REGISTER MODAL -->
+  <div id="registerModal" class="modal-overlay" style="display:none;">
+    <div class="modal">
+      <div class="modal-header">
+        <button class="close-btn" onclick="closeModal('registerModal')">✖</button>
+        <svg viewBox="0 0 24 24" class="header-logo"><g><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.008 3.974H5.078z"></path></g></svg>
+        <div style="width: 32px;"></div>
+      </div>
+      <div class="modal-content">
+        <h2>Hesabını oluştur</h2>
+        <div class="input-group">
+          <input type="text" id="regDisplayName" placeholder="İsim (ör: Mehmet)" class="styled-input">
+        </div>
+        <div class="input-group">
+          <input type="text" id="regUsername" placeholder="Kullanıcı adı (benzersiz)" class="styled-input">
+        </div>
+        
+        <div style="margin-top: 50px;">
+          <h4 style="margin: 0 0 10px 0;">Doğum tarihi</h4>
+          <p style="color:#71767b; font-size:14px; margin:0 0 15px 0;">Bu herkese açık olarak gösterilmeyecek. Bu hesap bir işletme, evcil hayvan veya başka bir şey için olsa bile kendi yaşınızı doğrulayın.</p>
+        </div>
+        <button class="btn-primary" id="regBtn" style="margin-top: auto; width: 100%; border-radius:9999px" onclick="submitRegister()">İleri</button>
+        <p id="regError" class="error-text"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- LOGIN MODAL (Step 1 & 2) -->
+  <div id="loginModal" class="modal-overlay" style="display:none;">
+    <div class="modal">
+      <div class="modal-header">
+        <button class="close-btn" onclick="closeModal('loginModal')">✖</button>
+        <svg viewBox="0 0 24 24" class="header-logo"><g><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.008 3.974H5.078z"></path></g></svg>
+        <div style="width: 32px;"></div>
+      </div>
+      
+      <!-- Login Step 1: Identifier -->
+      <div class="modal-content" id="loginStep1">
+        <h2>X'e giriş yap</h2>
+        <div class="input-group" style="margin-top:20px;">
+          <input type="text" id="loginUsername" placeholder="Telefon, e-posta veya kullanıcı adı" class="styled-input">
+        </div>
+        <button class="btn-primary" id="loginBtn1" style="background-color: white; color: black; margin-top: 25px; width: 100%;" onclick="nextLoginStep()">İleri</button>
+        <button class="btn-secondary" style="color: white; border: 1px solid #536471; margin-top: 15px; width: 100%;">Şifreni mi unuttun?</button>
+        <p id="loginError1" class="error-text"></p>
+      </div>
+
+       <!-- Login Step 2: Password -->
+       <div class="modal-content" id="loginStep2" style="display:none;">
+        <h2 style="margin-bottom:8px;">Şifreni gir</h2>
+        <div class="input-group" style="margin-top: 0; background:#f7f9f9; padding: 12px; border-radius:4px; margin-bottom:20px">
+           <span style="color:#536471; font-size:15px;" id="loginDisplayUser">Username</span>
+        </div>
+        <div class="input-group">
+          <input type="password" id="loginPassword" placeholder="Şifre" class="styled-input">
+        </div>
+        <button class="btn-primary" id="loginBtn2" style="background-color: white; color: black; margin-top: auto; width: 100%;" onclick="submitLogin()">Giriş yap</button>
+        <p id="loginError2" class="error-text"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN APP CONTAINER (Hidden initially) -->
+  <div class="app-container" id="appMain" style="display: none;">
+    <!-- LEFT SIDEBAR -->
+    <header class="sidebar-wrapper">
+      <nav class="sidebar">
+        <div class="logo-container" onclick="switchView('mainFeed')">
+          <svg viewBox="0 0 24 24" class="logo" fill="white"><g><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.008 3.974H5.078z"></path></g></svg>
+        </div>
+        <ul class="nav-links">
+          <li class="active" onclick="switchView('mainFeed')"><svg viewBox="0 0 24 24"><g><path d="M12 1.696L.622 8.807l1.06 1.696L3 9.679V19.5C3 20.881 4.119 22 5.5 22h13c1.381 0 2.5-1.119 2.5-2.5V9.679l1.318.824 1.06-1.696L12 1.696zM12 16.5c-1.933 0-3.5-1.567-3.5-3.5s1.567-3.5 3.5-3.5 3.5 1.567 3.5 3.5-1.567 3.5-3.5 3.5z"></path></g></svg> <span>Home</span></li>
+          <li onclick="switchView('exploreFeed')"><svg viewBox="0 0 24 24"><g><path d="M10.25 3.75c-3.59 0-6.5 2.91-6.5 6.5s2.91 6.5 6.5 6.5c1.795 0 3.419-.726 4.596-1.904 1.178-1.177 1.904-2.801 1.904-4.596 0-3.59-2.91-6.5-6.5-6.5zm-8.5 6.5c0-4.694 3.806-8.5 8.5-8.5s8.5 3.806 8.5 8.5c0 1.986-.682 3.815-1.824 5.262l4.781 4.781-1.414 1.414-4.781-4.781c-1.447 1.142-3.276 1.824-5.262 1.824-4.694 0-8.5-3.806-8.5-8.5z"></path></g></svg> <span>Explore</span></li>
+          <li onclick="switchView('notificationsFeed')"><svg viewBox="0 0 24 24"><g><path d="M21.697 16.468c-.211-3.396-2.031-6.19-5.268-7.942-1.04-.567-1.745-1.66-1.78-2.859-.035-1.2.62-2.327 1.624-2.923.364-.217.618-.58.705-1 .086-.421-.027-.852-.315-1.17-.4-.44-1.002-.634-1.58-.514C12.352.613 9.472 2.378 8.163 5.342c-.524 1.186-.432 2.502.247 3.633.678 1.132 1.83 1.825 3.125 1.879l1.458.06c2.518 1.365 3.931 3.539 4.095 6.27l.034.577H6.877c-.947 0-1.844-.326-2.584-.94-.373-.308-.857-.42-1.32-.303-.464.116-.856.417-1.077.824C.802 19.349 2.54 22.5 6.877 22.5h10.246c1.381 0 2.5-1.119 2.5-2.5v-1.175c0-.82-.034-1.649-.101-2.474l.175.117z"></path></g></svg> <span>Notifications</span></li>
+          <li onclick="switchView('profileFeed')"><svg viewBox="0 0 24 24"><g><path d="M12 11.816c1.355 0 2.872-.15 3.84-1.256.814-.93 1.078-2.368.806-4.392-.38-2.825-2.117-4.512-4.646-4.512S7.734 3.343 7.354 6.168c-.272 2.024-.008 3.461.806 4.392.968 1.106 2.485 1.256 3.84 1.256zM8.84 6.368c.162-1.2.787-3.212 3.16-3.212s2.998 2.013 3.16 3.212c.207 1.55.057 2.627-.45 3.205-.455.52-1.266.686-2.71.686s-2.255-.166-2.71-.686c-.507-.578-.657-1.656-.45-3.205zm-1.636 9.61c-1.393-.578-2.483-1.806-2.716-3.328-.182-1.189.638-2.3 1.838-2.48.918-.139 1.764.316 2.195 1.066.86 1.503 2.036 2.22 3.48 2.22s2.62-.717 3.48-2.22c.432-.75 1.278-1.205 2.196-1.066 1.2.181 2.02 1.291 1.838 2.48-.234 1.522-1.324 2.75-2.717 3.328-1.503.626-3.411 1.01-4.797 1.01s-3.294-.384-4.797-1.01zm4.796 3.01c-1.745 0-3.953-.456-5.59-1.136-2.073-.86-3.621-2.617-3.955-4.805-.333-2.179 1.157-4.144 3.351-4.478 1.642-.249 3.197.643 3.992 2.029.356.621 1.246 1.05 2.206 1.05s1.85-.429 2.206-1.05c.795-1.386 2.35-2.278 3.991-2.029 2.194.334 3.684 2.299 3.352 4.478-.335 2.188-1.883 3.945-3.956 4.805-1.637.68-3.845 1.136-5.591 1.136z"></path></g></svg> <span>Profile</span></li>
+          <li onclick="logout()"><svg viewBox="0 0 24 24"><g><path d="M4 4.5C4 3.12 5.119 2 6.5 2h11C18.881 2 20 3.12 20 4.5v15c0 1.38-1.119 2.5-2.5 2.5h-11C5.119 22 4 20.88 4 19.5V16h2v3.5c0 .28.224.5.5.5h11c.276 0 .5-.22.5-.5v-15c0-.28-.224-.5-.5-.5h-11c-.276 0-.5.22-.5.5V8H4V4.5zM11.604 8.79l3.076 3.21H1v2h13.68l-3.076 3.21 1.442 1.38L19.426 12l-6.38-6.58-1.442 1.37z"></path></g></svg> <span>Sign out</span></li>
+        </ul>
+        <button class="post-btn-sidebar" onclick="document.getElementById('tweetInput').focus()">Post</button>
+        
+        <div class="user-info">
+          <div class="avatar" id="sidebarAvatar"></div>
+          <div class="details">
+            <div class="name" id="sidebarName"></div>
+            <div class="handle" id="sidebarHandle"></div>
+          </div>
+          <div style="margin-left:auto; color:#eff3f4; font-size:20px;">...</div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- VIEWS -->
+    <main class="feed-main" id="viewContainer">
+      <!-- Injected by app.js -->
+    </main>
+
+    <!-- RIGHT SIDEBAR -->
+    <aside class="right-sidebar">
+      <div class="right-content-wrapper">
+        <div class="search-bar">
+          <svg viewBox="0 0 24 24" style="width:20px; fill:#71767b; margin-left:4px;"><g><path d="M10.25 3.75c-3.59 0-6.5 2.91-6.5 6.5s2.91 6.5 6.5 6.5c1.795 0 3.419-.726 4.596-1.904 1.178-1.177 1.904-2.801 1.904-4.596 0-3.59-2.91-6.5-6.5-6.5zm-8.5 6.5c0-4.694 3.806-8.5 8.5-8.5s8.5 3.806 8.5 8.5c0 1.986-.682 3.815-1.824 5.262l4.781 4.781-1.414 1.414-4.781-4.781c-1.447 1.142-3.276 1.824-5.262 1.824-4.694 0-8.5-3.806-8.5-8.5z"></path></g></svg>
+          <input type="text" id="searchInput" placeholder="Search" onchange="searchHashtag(event)">
+        </div>
+        
+        <div class="trends-box">
+          <h3>What's happening</h3>
+          <div class="trend-item" onclick="document.getElementById('searchInput').value='scylladb'; searchHashtag({target:{value:'scylladb'}})">
+            <div class="trend-category">Technology · Trending</div>
+            <div class="trend-title">#scylladb</div>
+            <div class="trend-stats">10.5K posts</div>
+          </div>
+          <div class="trend-item">
+            <div class="trend-category">Sports · Trending</div>
+            <div class="trend-title">#football</div>
+            <div class="trend-stats">120K posts</div>
+          </div>
+          <div class="trend-item">
+            <div class="trend-category">News · Trending</div>
+            <div class="trend-title">#Xclone</div>
+            <div class="trend-stats">4,124 posts</div>
+          </div>
+        </div>
+
+        <div class="follow-box">
+          <h3>Who to follow</h3>
+          <div id="whoToFollowBox">
+             <!-- Populated dynamically via app.js -->
+             <div class="follow-item" style="padding-top:12px;">
+               <div class="avatar" style="background:#555">S</div>
+               <div class="details">
+                 <div class="name">ScyllaDB</div>
+                 <div class="handle">@scylladb</div>
+               </div>
+               <button class="follow-btn-small" onclick="document.getElementById('followInput').value='scylladb'; followUser('scylladb')">Follow</button>
+             </div>
+             <div class="follow-item">
+               <div class="avatar" style="background:#f91880">X</div>
+               <div class="details">
+                 <div class="name">X News</div>
+                 <div class="handle">@xdaily</div>
+               </div>
+               <button class="follow-btn-small" onclick="document.getElementById('followInput').value='xdaily'; followUser('xdaily')">Follow</button>
+             </div>
+             <div class="follow-search-container" style="margin-top:12px;">
+               <input type="text" id="followInput" placeholder="Follow via username..." class="styled-input-dark">
+               <button class="follow-btn-small" onclick="followUser(document.getElementById('followInput').value)">Follow</button>
+             </div>
+          </div>
+        </div>
+        
+        <nav class="footer-links">
+          <span>Terms of Service</span>
+          <span>Privacy Policy</span>
+          <span>Cookie Policy</span>
+          <span>Accessibility</span>
+          <span>Ads info</span>
+          <span>More ...</span>
+          <span>© 2026 X Corp. Clone</span>
+        </nav>
+      </div>
+    </aside>
+  </div>
+
+  <script src="app.js?v=2"></script>
+</body>
+</html>

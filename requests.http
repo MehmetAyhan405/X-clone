@@ -1,0 +1,86 @@
+### Register User 1
+# @name registerUser1
+POST http://localhost:3000/register
+Content-Type: application/json
+
+{
+  "username": "alice",
+  "display_name": "Alice",
+  "bio": "I love ScyllaDB"
+}
+
+###
+
+### Register User 2
+# @name registerUser2
+POST http://localhost:3000/register
+Content-Type: application/json
+
+{
+  "username": "bob",
+  "display_name": "Bob",
+  "bio": "Just an observer"
+}
+
+###
+
+@user_id_1 = {{registerUser1.response.body.user_id}}
+@user_id_2 = {{registerUser2.response.body.user_id}}
+
+### Fetch User 1
+GET http://localhost:3000/users/alice
+
+###
+
+### Follow
+POST http://localhost:3000/follow
+Content-Type: application/json
+
+{
+  "follower_id": "{{user_id_2}}",
+  "followee_id": "{{user_id_1}}"
+}
+
+###
+
+### Post Tweet
+# @name postTweet
+POST http://localhost:3000/tweets
+Content-Type: application/json
+
+{
+  "user_id": "{{user_id_1}}",
+  "content": "Hello world from #scylladb! This is amazing."
+}
+
+###
+
+@tweet_id = {{postTweet.response.body.tweet_id}}
+
+### User Timeline
+GET http://localhost:3000/users/alice/tweets
+
+###
+
+### Home Timeline for User 2 (Bob should see Alice's tweet)
+GET http://localhost:3000/timeline/{{user_id_2}}
+
+###
+
+### Like Tweet
+POST http://localhost:3000/tweets/{{tweet_id}}/like
+
+###
+
+### Check Likes
+GET http://localhost:3000/tweets/{{tweet_id}}/likes
+
+###
+
+### Hashtag Search (Today)
+GET http://localhost:3000/hashtags/scylladb
+
+###
+
+### Hashtag Search with Date
+GET http://localhost:3000/hashtags/scylladb?date=2026-04-09
