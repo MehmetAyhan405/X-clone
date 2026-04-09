@@ -24,6 +24,9 @@ curl http://localhost:3000/health
 - `POST /follow`: Kullanıcı takibi. Body: `{"follower_id": "<id>", "followee_id": "<id>"}`
 - `POST /tweets/:tweet_id/like`: Tweet beğenme.
 - `GET /tweets/:tweet_id/likes`: Like sayısını listeleme.
+- `POST /tweets/:id/reply`: Gönderiye yorum ekleme.
+- `GET /tweets/:id/replies`: Gönderinin yorumlarını listeleme.
+- `GET /tweets/all`: Global "For You" akışı için tüm tweetlerin listesi.
 - `GET /hashtags/:tag`: Bugünün tag'ine göre tweetleri çekme (`?date=YYYY-MM-DD` de destekler).
 
 ## 4. ScyllaDB Şema Açıklaması
@@ -35,6 +38,7 @@ curl http://localhost:3000/health
 5. `following` & `followers`: Klasik ilişkisel grafları tutmak için iki farklı tablodur.
 6. `tweets_by_hashtag`: Hot partition riskini önlemek için Date Bucketing desenine göre (`hashtag` ve `bucket`) tasarlanmıştır.
 7. `tweet_likes`: Atomik okuma/yazma işlemi ve like artırımını Scylla'ya optimize etmek için pure `COUNTER` tipinde ayrı bir tablo oluşturulmuştur.
+8. `tweet_replies`: Her tweetin altına gelen yorumların saklandığı, `tweet_id` partition key ve `reply_id` clustering key (DESC) ile tasarlanmış tablodur.
 
 ## 5. Mimari Diyagramı
 
